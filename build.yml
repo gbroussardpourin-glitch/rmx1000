@@ -1,0 +1,35 @@
+name: Compiler RMX 1000
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurer
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compiler
+        run: cmake --build build --config Release -j 4
+
+      - name: Préparer le zip
+        run: |
+          VST=$(find build -name "RMX 1000.vst3" -type d | head -n 1)
+          echo "Plugin trouvé : $VST"
+          mkdir -p "dist/RMX 1000"
+          cp -R "$VST" "dist/RMX 1000/"
+          codesign --force --deep -s - "dist/RMX 1000/RMX 1000.vst3"
+          cp INSTALLATION.txt "dist/RMX 1000/LISEZMOI.txt"
+          cp installer.command "dist/RMX 1000/installer.command"
+          chmod +x "dist/RMX 1000/installer.command"
+          lipo -info "dist/RMX 1000/RMX 1000.vst3/Contents/MacOS/RMX 1000"
+          cd dist && zip -r -y "../RMX 1000.zip" "RMX 1000"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RMX 1000
+          path: RMX 1000.zip
