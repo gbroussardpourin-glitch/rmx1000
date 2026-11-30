@@ -1,0 +1,88 @@
+RMX 1000 - plugin VST3 pour macOS (Apple Silicon + Intel), pour Ableton Live 12
+================================================================================
+
+IMPORTANT : ce dossier contient le PROJET COMPLET (code source), pas un plugin déjà
+compilé. Je n'ai pas pu compiler moi-même (pas d'accès à un Mac ni à JUCE depuis
+mon environnement). Ce code n'a donc jamais été compilé ni testé : il peut y avoir
+des erreurs à corriger au premier essai. Si la compilation échoue, copiez le message
+d'erreur dans une conversation avec Claude : il corrigera le code.
+
+CHEMIN D'INSTALLATION DU PLUGIN
+-------------------------------
+  /Users/VOTRE_NOM/Library/Audio/Plugins/VST3/RMX 1000.vst3
+  (raccourci : ~/Library/Audio/Plugins/VST3/)
+Dans le Finder : menu Aller, maintenez la touche Option, cliquez « Bibliothèque »,
+puis Audio > Plug-Ins > VST3.
+
+-------------------------------------------------------------------------------
+OPTION A (recommandée, rien à installer sur l'iMac) : compiler gratuitement sur GitHub
+-------------------------------------------------------------------------------
+1. Créez un compte gratuit sur github.com, puis cliquez « New repository »
+   (nom au choix, visibilité « Private » possible), puis « Create repository ».
+2. Dans le Finder, affichez les fichiers cachés (Cmd + Maj + .) : le dossier
+   « .github » doit apparaître. Sur la page du dépôt, cliquez « uploading an
+   existing file » et glissez TOUT le contenu du dossier « RMX 1000 »
+   (dont le dossier .github), puis « Commit changes ».
+3. Onglet « Actions » : la compilation « Compiler RMX 1000 » démarre toute seule
+   (10 à 20 minutes). Pastille verte = réussi. Pastille rouge = erreur : ouvrez-la
+   et envoyez le message d'erreur à Claude.
+4. Cliquez sur l'exécution réussie, descendez à « Artifacts », téléchargez
+   « RMX 1000 ». Ouvrez le zip, vous obtenez « RMX 1000.zip » : ouvrez-le aussi.
+5. Double-cliquez sur « installer.command » (si macOS refuse : clic droit >
+   Ouvrir > Ouvrir). Il copie le plugin dans le dossier VST3 et enlève le blocage.
+
+-------------------------------------------------------------------------------
+OPTION B : compiler directement sur l'iMac
+-------------------------------------------------------------------------------
+1. Installez les outils Apple : ouvrez Terminal et tapez  xcode-select --install
+2. Installez CMake : téléchargez le .dmg « macOS 11.0+ » sur cmake.org/download,
+   glissez CMake dans Applications, ouvrez-le une fois.
+3. Double-cliquez sur « build_mac.command » (clic droit > Ouvrir si macOS refuse).
+   Il télécharge JUCE, compile (10 à 20 min) et installe le plugin.
+   Un accès internet est nécessaire pour la compilation.
+
+-------------------------------------------------------------------------------
+DANS ABLETON LIVE 12
+-------------------------------------------------------------------------------
+1. Live > Réglages > Plug-ins : activez « Utiliser les dossiers de plug-ins VST3
+   du système », puis cliquez « Rescanner » (maintenez Option pour un rescan complet).
+2. Navigateur > Plug-ins > cherchez « RMX 1000 ». Glissez-le sur une piste audio
+   (de préférence une piste de retour, ou la piste Master).
+3. Le tempo est celui d'Ableton. Tous les réglages apparaissent dans le menu
+   « Configurer » (Configure) pour l'automation.
+
+-------------------------------------------------------------------------------
+SI macOS BLOQUE LE PLUGIN (Gatekeeper)
+-------------------------------------------------------------------------------
+Le plugin est signé « ad hoc » (sans compte développeur Apple payant), donc macOS
+peut afficher « ne peut pas être ouvert car le développeur ne peut pas être vérifié ».
+installer.command règle déjà ça. Sinon, à la main :
+1. Ouvrez Terminal.
+2. Tapez (une seule ligne) :
+   xattr -dr com.apple.quarantine ~/Library/Audio/Plugins/VST3/"RMX 1000.vst3"
+3. Tapez :
+   codesign --force --deep -s - ~/Library/Audio/Plugins/VST3/"RMX 1000.vst3"
+4. Redémarrez Ableton et rescannez.
+Si un message apparaît quand même : Réglages Système > Confidentialité et sécurité,
+descendez jusqu'à « RMX 1000 a été bloqué » et cliquez « Autoriser quand même ».
+
+-------------------------------------------------------------------------------
+CE QUI EST FAIT / PAS FAIT (version 1.0)
+-------------------------------------------------------------------------------
+Fonctionnel : Input/Output Level avec vumètres, FX Source (Input ou X-PAD),
+Isolate FX (Isolator, Cut/Add, Trans/Roll, Gate/Drive + Low/Mid/High),
+Scene FX (10 effets + potard de niveau + Sub Parameter 1 = durée d'écho, Sub 2 =
+profondeur), X-PAD FX (Roll, Kick, Snare, Clap, Hi-Hat ; X = vitesse de
+répétition, Y = hauteur ; Pitch, Level, Hold, Quantize), Release FX (Vinyl Brake,
+Echo, Back Spin ; levier maintenu), synchronisation au tempo d'Ableton,
+automation de tous les paramètres.
+
+Dessiné mais NON fonctionnel : TAP, AUTO, NUDGE -/+, BANK, OVERDUB, DELETE, MUTE,
+SETTING (Default/User).
+
+Les sons Kick/Snare/Clap/Hi-Hat sont générés par le plugin : ce ne sont pas les
+échantillons originaux de Pioneer (que je n'ai pas). Les algorithmes des effets sont
+mes réinterprétations : ils ressemblent à la RMX-1000 sans en être une copie exacte.
+
+RMX 1000 est un projet indépendant, non affilié à Pioneer DJ. Le logo Pioneer
+n'est pas reproduit.
